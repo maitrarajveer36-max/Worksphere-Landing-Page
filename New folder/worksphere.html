@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Worksphere PyOs | The Future Workspace for Robotics</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+        window.SUPABASE_URL = 'https://jrqonibgsxpvscwkkpvd.supabase.co';
+        window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpycW9uaWJnc3hwdnNjd2trcHZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0OTcxMTUsImV4cCI6MjA5MjA3MzExNX0.GX1z0djYRH-0HPYoDVvNkbzLPShDAV2WEBNSYGl_siU';
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#09090b',
+                            surface: '#18181b',
+                            surfaceHover: '#27272a',
+                            primary: '#3B82F6',
+                            secondary: '#8B5CF6',
+                            success: '#10B981',
+                            border: 'rgba(255, 255, 255, 0.08)'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.04) 40%, rgba(9, 9, 11, 0) 70%)',
+                        'grid-pattern': 'linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glassmorphism System */
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--tw-colors-brand-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-card {
+            background: linear-gradient(180deg, rgba(39, 39, 42, 0.4) 0%, rgba(24, 24, 27, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Typography Gradients */
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-secondary {
+            background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-white {
+            background: linear-gradient(180deg, #FFFFFF 0%, #A0AEC0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Forms & Inputs */
+        .input-premium {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        .input-premium:focus {
+            outline: none;
+            border-color: #3B82F6;
+            background: rgba(59, 130, 246, 0.02);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(180deg, #4F46E5 0%, #3730A3 100%);
+            transform: translateY(-1px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        /* Reveal Animation Utility */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Complex CSS UI Mockups (Crucial for Premium Feel without Images) */
+        .mockup-container {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0D1117;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .mockup-header {
+            height: 36px;
+            background: #161B22;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 8px;
+        }
+        .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+        
+        /* IDE Specific */
+        .ide-sidebar { width: 200px; background: #0D1117; border-right: 1px solid rgba(255,255,255,0.05); }
+        .ide-content { flex: 1; background: #010409; }
+        .code-line { display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #E6EDF3; }
+        .code-line::before { content: attr(data-ln); color: #6E7681; display: inline-block; width: 30px; text-align: right; margin-right: 16px; user-select: none; }
+        
+        /* Syntax Highlighting Colors */
+        .syn-kw { color: #FF7B72; } /* Keyword */
+        .syn-fn { color: #D2A8FF; } /* Function */
+        .syn-str { color: #A5D6FF; } /* String */
+        .syn-num { color: #79C0FF; } /* Number */
+        .syn-com { color: #8B949E; font-style: italic; } /* Comment */
+
+        /* Simulator Specific */
+        .sim-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            transform: perspective(1000px) rotateX(60deg) scale(1.5);
+            transform-origin: top center;
+        }
+
+        /* CAD Specific */
+        .cad-header { background: #1E1F22; border-bottom: 1px solid #323232; display: flex; align-items: center; padding: 0 12px; height: 36px; }
+        .cad-toolbar { background: #232427; border-bottom: 1px solid #1A1A1A; display: flex; align-items: center; padding: 4px 12px; gap: 8px; height: 44px; }
+        .cad-sidebar { background: #1E1F22; border-right: 1px solid #323232; width: 240px; display: flex; flex-direction: column; }
+        .cad-viewport { background: radial-gradient(circle at center, #2A2C31 0%, #151619 100%); flex: 1; position: relative; overflow: hidden; }
+        .cad-grid {
+            position: absolute; inset: -50%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(800px) rotateX(65deg) rotateZ(45deg);
+            transform-origin: center;
+        }
+        .cad-timeline { background: #1E1F22; border-top: 1px solid #323232; height: 36px; display: flex; align-items: center; padding: 0 12px; gap: 4px; }
+        .tool-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #A0A0A0; cursor: pointer; transition: all 0.2s; font-size: 12px; }
+        .tool-btn:hover { background: #323232; color: #FFFFFF; }
+        .tool-btn.active { background: rgba(59, 130, 246, 0.15); color: #3B82F6; }
+        .tree-item { display: flex; align-items: center; gap: 8px; padding: 4px 12px; font-size: 11px; color: #D0D0D0; cursor: pointer; }
+        .tree-item:hover { background: #2A2C31; }
+        .tree-item.active { background: rgba(139, 92, 246, 0.1); color: #8B5CF6; border-left: 2px solid #8B5CF6; }
+
+        /* Routing System */
+        .page-view { display: none; animation: fadeInUp 0.4s ease forwards; }
+        .page-view.active { display: block; }
+
+        /* Loader */
+        #loader { transition: opacity 0.5s ease; }
+        .spinner { width: 40px; height: 40px; border: 3px solid rgba(59, 130, 246, 0.3); border-radius: 50%; border-top-color: #3B82F6; animation: spin 1s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Toast */
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: rgba(24, 24, 27, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); color: white; padding: 12px 20px; border-radius: 8px; transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); display: flex; align-items: center; gap: 12px; }
+        .toast.show { transform: translateX(0); }
+    </style>
+</head>
+<body class="antialiased relative selection:bg-brand-primary selection:text-white">
+
+    <div class="fixed inset-0 z-[-1] bg-brand-bg pointer-events-none">
+        <div class="absolute inset-0 bg-hero-glow"></div>
+        <div class="absolute inset-0 bg-grid-pattern bg-[length:40px_40px] opacity-30"></div>
+        <!-- Ambient Orbs -->
+        <div class="absolute top-[10%] left-[20%] w-[40rem] h-[40rem] bg-brand-primary/5 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-[30rem] h-[30rem] bg-brand-secondary/5 rounded-full blur-[100px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-transparent">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#home" class="nav-link flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-secondary p-[1px] relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-primary to-brand-secondary opacity-50 group-hover:opacity-100 transition-opacity blur"></div>
+                    <div class="w-full h-full bg-brand-surface rounded-xl flex items-center justify-center relative z-10">
+                        <i class="fa-solid fa-microchip text-brand-primary text-lg group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-wide text-white leading-tight">Worksphere</span>
+                    <span class="text-xs text-brand-primary font-mono tracking-widest uppercase">PyOs</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links (Updated as per request) -->
+            <div class="hidden lg:flex items-center space-x-1 p-1.5 rounded-full glass-panel">
+                <a href="#home" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                <a href="#features" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Features</a>
+                <a href="#resources" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Resources</a>
+                <a href="#roadmap" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Roadmap</a>
+                <a href="#community" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Community</a>
+                <a href="#about" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">About</a>
+                <a href="#contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Contact</a>
+            </div>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="#waitlist" class="nav-link hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded-full btn-primary text-white font-semibold text-sm">
+                    Join Early Access <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer (Moved outside nav to fix CSS backdrop-filter containing block bug) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-bg/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col pt-24 px-6 overflow-y-auto">
+        <div class="flex flex-col gap-6 text-2xl font-display font-bold">
+            <a href="#home" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Home</a>
+            <a href="#features" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Features</a>
+            <a href="#resources" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Resources</a>
+            <a href="#roadmap" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Roadmap</a>
+            <a href="#community" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Community</a>
+            <a href="#about" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">About</a>
+            <a href="#waitlist" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Waitlist</a>
+            <a href="#contact" class="nav-link mobile-link text-gray-400 hover:text-white transition-colors">Contact</a>
+        </div>
+        <div class="mt-auto pb-12 pt-8">
+            <a href="#waitlist" class="nav-link mobile-link w-full py-4 rounded-xl btn-primary text-white font-bold text-lg flex justify-center items-center">
+                Reserve My Spot
+            </a>
+        </div>
+    </div>
+
+    <main id="app-root" class="pt-24 min-h-screen">
+
+        <!-- ========================================== -->
+        <!-- PAGE: HOME                                 -->
+        <!-- ========================================== -->
+        <section id="page-home" class="page-view active">
+            
+            <!-- Hero Section -->
+            <div class="relative pt-12 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
+                <div class="container mx-auto px-4 md:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                        
+                        <!-- Hero Content -->
+                        <div class="max-w-2xl">
+                            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-panel border-brand-primary/30 mb-8">
+                                <span class="relative flex h-3 w-3">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-primary"></span>
+                                </span>
+                                <span class="text-xs font-mono text-brand-primary uppercase tracking-wider font-semibold">Founding Tester Program Open</span>
+                            </div>
+                            
+                            <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6 text-gradient-white">
+                                The Future Workspace For <br class="hidden md:block">
+                                <span class="text-gradient-primary">Python Robotics</span>
+                            </h1>
+                            
+                            <p class="text-gray-400 text-lg md:text-xl mb-4 leading-relaxed font-light max-w-xl">
+                                Build, simulate, design, learn, and collaborate on robotics projects from a single intelligent cloud platform. We're building the OS for robotics innovation.
+                            </p>
+                            
+                            <!-- NEW HERO MESSAGING -->
+                            <p class="text-gray-300 text-sm md:text-base font-medium mb-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+                                Built for students, schools, colleges, robotics enthusiasts, engineers, makers, hobbyists, educators, researchers, and Python developers.
+                            </p>
+
+                            <!-- NEW AUDIENCE BADGES -->
+                            <div class="flex flex-wrap gap-2 mb-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Student</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">School</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">College</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Engineer</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Developer</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Researcher</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Educator</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Robotics Enthusiast</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[11px] uppercase tracking-wider font-semibold text-gray-300 hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-default">Hobbyist</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="#waitlist" class="nav-link px-8 py-4 rounded-xl btn-primary text-white font-bold text-center">
+                                    Join The Waitlist
+                                </a>
+                                <a href="#features" class="nav-link px-8 py-4 rounded-xl glass-panel text-white font-semibold text-center hover:bg-white/5 transition-colors border border-white/10 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-play text-xs"></i> Explore Vision
+                                </a>
+                            </div>
+
+                            <div class="mt-10 flex items-center gap-4 text-sm text-gray-500 font-mono">
+                                <div class="flex -space-x-2">
+                                    <div class="w-8 h-8 rounded-full bg-gray-800 border-2 border-brand-bg"></div>
+                                    <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-brand-bg"></div>
+                                    <div class="w-8 h-8 rounded-full bg-gray-600 border-2 border-brand-bg"></div>
+                                </div>
+                                <span>Join 2,500+ innovators on the waitlist.</span>
+                            </div>
+                        </div>
+
+                        <!-- Hero Visual (Complex UI Mockup) -->
+                        <div class="relative w-full aspect-[4/3] lg:aspect-square flex items-center justify-center">
+                            <!-- Floating Tag -->
+                            <div class="absolute -top-4 -right-4 z-20 glass-panel px-4 py-2 rounded-lg border-brand-secondary/30 flex items-center gap-2 animate-float">
+                                <i class="fa-solid fa-compass-drafting text-brand-secondary"></i>
+                                <span class="text-xs font-mono text-gray-300">Concept Design - Under Development</span>
+                            </div>
+
+                            <!-- Dashboard Mockup Container -->
+                            <div class="w-full h-full mockup-container relative z-10 animate-fade-in-up" style="transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);">
+                                <!-- Header -->
+                                <div class="mockup-header">
+                                    <div class="flex gap-1.5">
+                                        <div class="mockup-dot bg-red-500"></div>
+                                        <div class="mockup-dot bg-yellow-500"></div>
+                                        <div class="mockup-dot bg-green-500"></div>
+                                    </div>
+                                    <div class="mx-auto flex items-center gap-4 text-[11px] font-mono text-gray-500">
+                                        <span class="flex items-center gap-1"><i class="fa-brands fa-python text-blue-400"></i> kinematics.py</span>
+                                        <span class="text-gray-700">|</span>
+                                        <span class="flex items-center gap-1"><i class="fa-solid fa-cube text-brand-primary"></i> Simulation View</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Body -->
+                                <div class="flex flex-1 overflow-hidden">
+                                    <!-- Sidebar -->
+                                    <div class="ide-sidebar hidden sm:flex flex-col py-4 px-2">
+                                        <div class="text-[10px] uppercase font-bold text-gray-600 mb-2 px-2">Project: Mars_Rover</div>
+                                        <div class="flex items-center gap-2 text-xs text-gray-300 py-1 px-2 rounded hover:bg-white/5 cursor-pointer bg-white/5"><i class="fa-brands fa-python text-blue-400"></i> main.py</div>
+                                        <div class="flex items-center gap-2 text-xs text-gray-400 py-1 px-2 rounded hover:bg-white/5 cursor-pointer"><i class="fa-brands fa-python text-blue-400"></i> kinematics.py</div>
+                                        <div class="flex items-center gap-2 text-xs text-gray-400 py-1 px-2 rounded hover:bg-white/5 cursor-pointer"><i class="fa-brands fa-python text-blue-400"></i> sensors.py</div>
+                                        <div class="mt-4 text-[10px] uppercase font-bold text-gray-600 mb-2 px-2">Models</div>
+                                        <div class="flex items-center gap-2 text-xs text-gray-400 py-1 px-2 rounded hover:bg-white/5 cursor-pointer"><i class="fa-solid fa-file-code text-orange-400"></i> rover.urdf</div>
+                                    </div>
+
+                                    <!-- Main Editor Area -->
+                                    <div class="flex-1 flex flex-col relative border-r border-white/5">
+                                        <div class="flex-1 p-4 overflow-hidden relative">
+                                            <div class="code-line" data-ln="1"><span class="syn-kw">import</span> worksphere <span class="syn-kw">as</span> ws</div>
+                                            <div class="code-line" data-ln="2"><span class="syn-kw">import</span> numpy <span class="syn-kw">as</span> np</div>
+                                            <div class="code-line" data-ln="3"></div>
+                                            <div class="code-line" data-ln="4"><span class="syn-com"># Initialize 6-DOF Robot Arm</span></div>
+                                            <div class="code-line" data-ln="5">arm = ws.Robot(model=<span class="syn-str">"RX-600"</span>)</div>
+                                            <div class="code-line" data-ln="6">arm.connect_sim()</div>
+                                            <div class="code-line" data-ln="7"></div>
+                                            <div class="code-line" data-ln="8"><span class="syn-kw">def</span> <span class="syn-fn">calculate_ik</span>(target_pos):</div>
+                                            <div class="code-line" data-ln="9">&nbsp;&nbsp;&nbsp;&nbsp;angles = arm.inverse_kinematics(</div>
+                                            <div class="code-line" data-ln="10">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x=target_pos[<span class="syn-num">0</span>], </div>
+                                            <div class="code-line" data-ln="11">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y=target_pos[<span class="syn-num">1</span>], </div>
+                                            <div class="code-line" data-ln="12">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;z=target_pos[<span class="syn-num">2</span>]</div>
+                                            <div class="code-line" data-ln="13">&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+                                            <div class="code-line" data-ln="14">&nbsp;&nbsp;&nbsp;&nbsp;<span class="syn-kw">return</span> angles</div>
+                                        </div>
+                                        
+                                        <!-- Terminal -->
+                                        <div class="h-32 border-t border-white/5 bg-[#0D1117] p-2 font-mono text-[10px]">
+                                            <div class="flex items-center gap-2 text-gray-500 mb-1 border-b border-white/5 pb-1">
+                                                <span class="text-white border-b border-brand-primary pb-1">Terminal</span>
+                                                <span>Output</span>
+                                                <span>Problems (0)</span>
+                                            </div>
+                                            <div class="text-brand-success">✓ Simulator connected to RX-600 instance.</div>
+                                            <div class="text-gray-400">Loading physics engine... done.</div>
+                                            <div class="text-gray-300">pyos@worksphere:~/project$ _</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Simulation Panel -->
+                                    <div class="w-1/3 bg-[#05080f] relative overflow-hidden hidden md:block">
+                                        <div class="absolute inset-0 sim-grid"></div>
+                                        <!-- Abstract Robot Arm CSS -->
+                                        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                                            <!-- Base -->
+                                            <div class="w-16 h-4 bg-gray-700 rounded shadow-[0_4px_10px_rgba(0,0,0,0.5)]"></div>
+                                            <!-- Link 1 -->
+                                            <div class="w-4 h-20 bg-gradient-to-t from-gray-600 to-gray-500 rounded -mt-2 transform origin-bottom rotate-[15deg] transition-transform duration-1000 flex flex-col items-center justify-start pt-2">
+                                                <!-- Joint -->
+                                                <div class="w-6 h-6 rounded-full bg-brand-primary shadow-[0_2px_5px_rgba(0,0,0,0.5)] absolute top-0 -translate-y-1/2"></div>
+                                                <!-- Link 2 -->
+                                                <div class="w-3 h-16 bg-gradient-to-t from-gray-500 to-gray-400 rounded absolute top-0 origin-top rotate-[-40deg] transition-transform duration-1000 delay-100">
+                                                    <!-- Joint -->
+                                                    <div class="w-4 h-4 rounded-full bg-brand-secondary shadow-[0_2px_5px_rgba(0,0,0,0.5)] absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2"></div>
+                                                    <!-- End Effector -->
+                                                    <div class="w-6 h-4 bg-white/80 absolute bottom-[-16px] left-1/2 -translate-x-1/2 rounded-sm clip-path-polygon"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Overlay HUD -->
+                                        <div class="absolute top-2 left-2 text-[8px] font-mono text-brand-primary">
+                                            <div>FPS: 60</div>
+                                            <div>PHYS: CANNON.JS</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Background Blurs for mockup -->
+                            <div class="absolute top-10 right-10 w-32 h-32 bg-brand-primary/20 blur-3xl rounded-full z-0"></div>
+                            <div class="absolute bottom-10 left-10 w-40 h-40 bg-brand-secondary/20 blur-3xl rounded-full z-0"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW SECTION 1: TARGET AUDIENCE (Expanded) -->
+            <section class="py-24 relative overflow-hidden bg-brand-surface/30 border-y border-white/5">
+                <div class="container mx-auto px-4 md:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-white">Built For The Entire <span class="text-gradient-primary">Robotics Ecosystem</span></h2>
+                        <p class="text-gray-400 text-lg">Worksphere PyOs is designed for everyone involved in robotics, engineering, automation, and Python development.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1 -->
+                        <div class="glass-card p-6 rounded-2xl reveal hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-xl mb-4">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Students</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Learn robotics, Python, AI, automation, and engineering through real-world projects without software friction.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-100 hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl mb-4">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Schools</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Deploy robotics education seamlessly across classrooms without complicated software installation and IT maintenance.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-200 hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400 text-xl mb-4">
+                                <i class="fa-solid fa-university"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Colleges</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Enable collaborative engineering projects, advanced research work, and robust robotics programs.</p>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-300 hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 text-xl mb-4">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Robotics Enthusiasts</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Experiment with complex robots, automation systems, sensors, drones, and AI-powered machines all in one workspace.</p>
+                        </div>
+                        <!-- Card 5 -->
+                        <div class="glass-card p-6 rounded-2xl reveal hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 text-xl mb-4">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Python Developers</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Build robotics software, automation solutions, computer vision applications, and intelligent systems.</p>
+                        </div>
+                        <!-- Card 6 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-100 hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-xl mb-4">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Engineers</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Design mechanical parts, prototype algorithms, simulate environments, and test ideas faster than ever.</p>
+                        </div>
+                        <!-- Card 7 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-200 hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-xl mb-4">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Researchers</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Execute academic experiments, gather simulation telemetry, and publish reproducible robotics environments.</p>
+                        </div>
+                        <!-- Card 8 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-300 hover:-translate-y-2 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl mb-4">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">Makers & Hobbyists</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Bring your home DIY projects to life with a professional-grade toolchain made simple.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem Section -->
+            <section class="py-24 relative">
+                <div class="container mx-auto px-4 md:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h2 class="font-display text-3xl md:text-5xl font-bold mb-4 text-white">Robotics Development Is <span class="text-red-400">Broken</span></h2>
+                        <p class="text-gray-400 text-lg">Instead of innovating, students and developers spend 80% of their time fighting software configuration, OS incompatibilities, and disconnected tools.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Problem 1 -->
+                        <div class="glass-card p-6 rounded-2xl reveal">
+                            <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-xl mb-6">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-white">Disconnected Tools</h3>
+                            <p class="text-sm text-gray-400">Juggling separate IDEs, local simulators, CAD software, and terminal windows creates massive friction.</p>
+                        </div>
+                        <!-- Problem 2 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-100">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 text-xl mb-6">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-white">Complex Setup</h3>
+                            <p class="text-sm text-gray-400">Installing ROS, OpenCV, and specific Python versions locally takes hours and often fails on different OSs.</p>
+                        </div>
+                        <!-- Problem 3 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-200">
+                            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-400 text-xl mb-6">
+                                <i class="fa-solid fa-users-slash"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-white">Poor Collaboration</h3>
+                            <p class="text-sm text-gray-400">Sharing robotics code or collaborating in real-time is nearly impossible with current desktop-bound tools.</p>
+                        </div>
+                        <!-- Problem 4 -->
+                        <div class="glass-card p-6 rounded-2xl reveal delay-300">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl mb-6">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-white">Classroom Nightmare</h3>
+                            <p class="text-sm text-gray-400">Educators waste weeks ensuring every student's laptop has the correct environment before teaching begins.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solution Preview Section -->
+            <section class="py-24 relative overflow-hidden bg-brand-surface/20 border-y border-white/5">
+                <div class="container mx-auto px-4 md:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-bold uppercase tracking-widest mb-4">The Solution</div>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold mb-4 text-white">One Platform. <br><span class="text-gradient-primary">Endless Innovation.</span></h2>
+                        <p class="text-gray-400 text-lg">Worksphere PyOs brings the entire robotics workflow into the browser. Zero setup. Infinite scale.</p>
+                    </div>
+
+                    <!-- Feature Showcase 1: IDE -->
+                    <div class="flex flex-col lg:flex-row items-center gap-12 mb-32 reveal">
+                        <div class="lg:w-1/2 order-2 lg:order-1">
+                            <h3 class="text-3xl font-display font-bold text-white mb-4">Hybrid <span class="text-gradient-secondary">Python IDE</span></h3>
+                            <p class="text-gray-400 mb-6 text-lg">A powerful, VS Code-inspired environment running right in your browser. Pre-configured with ROS, OpenCV, and essential robotics libraries.</p>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-brand-success"></i> Zero installation required</li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-brand-success"></i> Multiplayer coding (like Google Docs)</li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-brand-success"></i> Integrated Git & version control</li>
+                            </ul>
+                            <a href="#features" class="nav-link text-brand-primary hover:text-white transition-colors font-medium flex items-center gap-2">Explore IDE Capabilities <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="lg:w-1/2 order-1 lg:order-2 w-full">
+                            <div class="mockup-container aspect-video relative shadow-2xl shadow-black/60 border-brand-secondary/20">
+                                <div class="absolute top-2 right-2 z-20 bg-black/50 backdrop-blur text-[10px] px-2 py-1 rounded border border-white/10 text-gray-400">Concept Design</div>
+                                <div class="mockup-header"><div class="flex gap-1.5"><div class="mockup-dot bg-gray-600"></div><div class="mockup-dot bg-gray-600"></div><div class="mockup-dot bg-gray-600"></div></div></div>
+                                <div class="flex-1 flex bg-[#010409] p-4 text-xs font-mono text-gray-300 overflow-hidden relative">
+                                    <div class="w-full">
+                                        <div class="text-gray-500 mb-2"># vision_node.py</div>
+                                        <div><span class="syn-kw">import</span> cv2</div>
+                                        <div><span class="syn-kw">from</span> pyos_ai <span class="syn-kw">import</span> ObjectDetector</div>
+                                        <br>
+                                        <div>detector = ObjectDetector(model=<span class="syn-str">'yolov8n'</span>)</div>
+                                        <div>cam = ws.Camera(<span class="syn-num">0</span>)</div>
+                                        <br>
+                                        <div><span class="syn-kw">while</span> <span class="syn-kw">True</span>:</div>
+                                        <div class="ml-4">frame = cam.read()</div>
+                                        <div class="ml-4">detections = detector.detect(frame)</div>
+                                        <div class="ml-4"><span class="syn-kw">if</span> <span class="syn-str">'stop_sign'</span> <span class="syn-kw">in</span> detections:</div>
+                                        <div class="ml-8 text-brand-secondary bg-brand-secondary/10 px-1 py-0.5 rounded">robot.brake(force=1.0) # AI Auto-completion</div>
+                                    </div>
+                                    <div class="absolute top-4 right-4 flex -space-x-2">
+                                        <div class="w-6 h-6 rounded-full bg-blue-500 border border-black flex items-center justify-center text-[10px] text-white">AL</div>
+                                        <div class="w-6 h-6 rounded-full bg-purple-500 border border-black flex items-center justify-center text-[10px] text-white">MK</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Showcase 2: Simulator -->
+                    <div class="flex flex-col lg:flex-row items-center gap-12 reveal">
+                        <div class="lg:w-1/2 w-full">
+                            <div class="mockup-container aspect-video relative shadow-2xl shadow-black/60 border-brand-primary/20 bg-[#05080f]">
+                                <div class="absolute top-2 right-2 z-20 bg-black/50 backdrop-blur text-[10px] px-2 py-1 rounded border border-white/10 text-gray-400">Concept Design</div>
+                                <div class="absolute inset-0 sim-grid opacity-50"></div>
+                                <!-- Drone CSS Mockup -->
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-float">
+                                    <div class="w-20 h-4 bg-gray-300 rounded-full relative shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+                                        <div class="absolute -top-2 -left-4 w-8 h-1 bg-brand-primary/80 rounded animate-spin-slow origin-right"></div>
+                                        <div class="absolute -top-2 -right-4 w-8 h-1 bg-brand-primary/80 rounded animate-spin-slow origin-left"></div>
+                                        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-red-500 rounded-full shadow-[0_0_10px_red]"></div>
+                                    </div>
+                                </div>
+                                <!-- HUD Overlay -->
+                                <div class="absolute inset-0 border-[10px] border-black/20 pointer-events-none flex flex-col justify-between p-4">
+                                    <div class="flex justify-between text-brand-primary font-mono text-[10px]">
+                                        <span>ALT: 45.2m</span>
+                                        <span>BAT: 89%</span>
+                                    </div>
+                                    <div class="w-32 h-16 bg-black/40 border border-white/10 rounded self-end flex items-end p-1 gap-1">
+                                        <!-- Fake Graph -->
+                                        <div class="w-2 bg-brand-success h-[40%]"></div>
+                                        <div class="w-2 bg-brand-success h-[60%]"></div>
+                                        <div class="w-2 bg-brand-success h-[30%]"></div>
+                                        <div class="w-2 bg-brand-success h-[80%]"></div>
+                                        <div class="w-2 bg-brand-success h-[50%]"></div>
+                                        <div class="w-2 bg-brand-success h-[90%]"></div>
+                                        <div class="w-2 bg-brand-success h-[100%] animate-pulse"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <h3 class="text-3xl font-display font-bold text-white mb-4">Browser-Based <span class="text-gradient-primary">3D Simulation</span></h3>
+                            <p class="text-gray-400 mb-6 text-lg">Test your kinematics, control algorithms, and sensor logic in a high-fidelity physics environment before risking physical hardware.</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-brand-success"></i> Realistic physics engine</li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-brand-success"></i> Virtual sensors (LiDAR, Cameras, IMU)</li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-brand-success"></i> Seamless code-to-sim deployment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PLATFORM PHILOSOPHY -->
+            <section class="py-24 relative overflow-hidden bg-brand-bg">
+                <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+                    <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                        <div class="relative order-2 md:order-1">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-brand-secondary/10 rounded-3xl blur-3xl"></div>
+                            <div class="glass-card p-10 rounded-3xl border border-white/10 relative z-10 flex flex-col justify-center items-center text-center aspect-square shadow-2xl">
+                                <i class="fa-solid fa-hammer text-6xl text-transparent bg-clip-text bg-gradient-to-br from-brand-primary to-brand-secondary mb-6"></i>
+                                <h3 class="text-2xl font-bold text-white mb-2">Optimize For Creation</h3>
+                                <p class="text-gray-400 text-sm">Every line of code should move a motor, process a sensor, or train a model. Not fix a path error.</p>
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <h2 class="font-display text-3xl md:text-4xl font-bold mb-6 text-white">Designed For <span class="text-gradient-secondary">Builders</span></h2>
+                            <div class="space-y-4 text-gray-400 leading-relaxed font-light text-lg">
+                                <p>Most robotics platforms focus on tools. PyOs focuses on builders.</p>
+                                <p>Whether you're a student creating your first robot, an engineer developing automation systems, a researcher exploring new technologies, or a hobbyist experimenting at home, PyOs aims to provide a unified environment for innovation.</p>
+                                <p>The goal is simple: reduce software complexity and drastically increase the time you spend creating.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PYOS VISION SECTION -->
+            <section class="py-24 bg-brand-surface/50 border-y border-white/5 relative">
+                <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+                    <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                        <div>
+                            <div class="inline-block px-4 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm font-semibold mb-6">Our Vision</div>
+                            <h2 class="font-display text-3xl md:text-4xl font-bold mb-6 text-white">Why PyOS Exists</h2>
+                            <div class="space-y-4 text-gray-400 leading-relaxed font-light text-base">
+                                <p>Current robotics development is deeply fragmented.</p>
+                                <p>Students, engineers, and researchers constantly switch between IDEs, heavy CAD software, standalone simulators, disjointed documentation, and external collaboration tools.</p>
+                                <p>This friction slows down learning and innovation. Worksphere PyOs aims to unify these disjointed experiences into a single, cohesive ecosystem where everything you need is accessible from one window.</p>
+                            </div>
+                            <div class="mt-8 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-primary to-brand-secondary p-[2px]">
+                                    <div class="w-full h-full bg-brand-bg rounded-full flex items-center justify-center font-bold text-white">W</div>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold">Worksphere Team</div>
+                                    <div class="text-sm text-brand-primary">Building the future</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="glass-card p-8 rounded-2xl border border-brand-primary/20 shadow-2xl shadow-black/50">
+                                <h3 class="text-xl font-bold text-white mb-6 font-display">The Old Way vs. The PyOs Way</h3>
+                                <div class="space-y-6">
+                                    <div class="relative pl-8 border-l-2 border-red-500/30 pb-6">
+                                        <div class="absolute w-4 h-4 rounded-full bg-red-500/20 border-2 border-red-500 -left-[9px] top-0"></div>
+                                        <h4 class="text-red-400 font-semibold text-sm mb-1">Traditional Robotics</h4>
+                                        <p class="text-xs text-gray-400">Install Linux → Install ROS → Configure IDE → Build Packages → Errors → Give Up.</p>
+                                    </div>
+                                    <div class="relative pl-8 border-l-2 border-brand-success pb-2">
+                                        <div class="absolute w-4 h-4 rounded-full bg-brand-success/20 border-2 border-brand-success -left-[9px] top-0 shadow-[0_0_10px_#00FFB2]"></div>
+                                        <h4 class="text-brand-success font-semibold text-sm mb-1">Worksphere PyOs</h4>
+                                        <p class="text-xs text-gray-400">Open Browser → Start Coding → Simulate instantly. Focus entirely on logic.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECT TYPES -->
+            <section class="py-24 relative border-t border-white/5">
+                <div class="container mx-auto px-4 md:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-white">What Can You <span class="text-gradient-primary">Build?</span></h2>
+                        <p class="text-gray-400 text-lg">A versatile environment capable of simulating and programming virtually any physical or automated system.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                        <!-- Card 1 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-robot text-3xl text-brand-primary mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Robot Arms</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Inverse kinematics & pick-and-place systems.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal delay-[50ms] hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-car-side text-3xl text-brand-secondary mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Autonomous Vehicles</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Pathfinding, LIDAR simulation & self-driving.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal delay-[100ms] hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-seedling text-3xl text-green-400 mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Smart Farming Systems</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Automated planting, watering & crop analysis.</p>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal delay-[150ms] hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-eye text-3xl text-purple-400 mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Computer Vision Projects</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">OpenCV pipelines & object tracking AI.</p>
+                        </div>
+                        <!-- Card 5 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-wifi text-3xl text-teal-400 mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">IoT Devices</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Sensor networks, telemetry & remote control.</p>
+                        </div>
+                        <!-- Card 6 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal delay-[50ms] hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-industry text-3xl text-orange-400 mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Automation Systems</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Factory pipelines, PLCs & mass coordination.</p>
+                        </div>
+                        <!-- Card 7 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal delay-[100ms] hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-graduation-cap text-3xl text-yellow-400 mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Educational Robots</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Beginner rovers, STEM kits & learning modules.</p>
+                        </div>
+                        <!-- Card 8 -->
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center reveal delay-[150ms] hover:bg-white/5 transition-all">
+                            <i class="fa-solid fa-flask text-3xl text-indigo-400 mb-4"></i>
+                            <h4 class="font-bold text-white mb-2 text-sm md:text-base">Research Projects</h4>
+                            <p class="text-xs text-gray-500 hidden md:block">Custom physics simulations & academic data.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WAITLIST HOME -->
+            <section class="py-32 relative overflow-hidden text-center">
+                <div class="absolute inset-0 bg-hero-glow opacity-50 transform rotate-180"></div>
+                <div class="container mx-auto px-4 relative z-10">
+                    <div class="max-w-3xl mx-auto glass-panel p-8 md:p-16 rounded-3xl border border-brand-secondary/30 shadow-2xl reveal">
+                        <h2 class="font-display text-4xl md:text-5xl font-bold mb-4 text-white">Become a <span class="text-gradient-secondary">Founding Tester</span></h2>
+                        <p class="text-gray-400 text-lg mb-8">Join the first generation of builders helping shape the future of robotics software. Early access invitations are limited.</p>
+                        
+                        <form id="home-waitlist-form" class="space-y-4 max-w-md mx-auto text-left" onsubmit="handleWaitlist(event, 'home-waitlist-form')">
+                            <div>
+                                <input type="text" required placeholder="Full Name" class="w-full input-premium rounded-xl px-5 py-4 text-sm">
+                            </div>
+                            <div>
+                                <input type="email" required placeholder="Email Address" class="w-full input-premium rounded-xl px-5 py-4 text-sm">
+                            </div>
+                            <div>
+                                <select required class="w-full input-premium rounded-xl px-5 py-4 text-sm appearance-none cursor-pointer">
+                                    <option value="" disabled selected class="text-gray-500">What best describes you?</option>
+                                    <option value="student" class="bg-brand-surface text-white">Student</option>
+                                    <option value="school" class="bg-brand-surface text-white">School</option>
+                                    <option value="college" class="bg-brand-surface text-white">College</option>
+                                    <option value="engineer" class="bg-brand-surface text-white">Engineer</option>
+                                    <option value="developer" class="bg-brand-surface text-white">Developer</option>
+                                    <option value="researcher" class="bg-brand-surface text-white">Researcher</option>
+                                    <option value="educator" class="bg-brand-surface text-white">Educator</option>
+                                    <option value="robotics_enthusiast" class="bg-brand-surface text-white">Robotics Enthusiast</option>
+                                    <option value="hobbyist" class="bg-brand-surface text-white">Hobbyist</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-bold text-lg mt-4">
+                                Reserve My Spot
+                            </button>
+                            <p class="text-xs text-gray-500 text-center mt-4">By joining, you agree to receive product updates. No spam.</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: FEATURES (Product Deep Dive)         -->
+        <!-- ========================================== -->
+        <section id="page-features" class="page-view hidden">
+            <div class="pt-32 pb-20 text-center container mx-auto px-4">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">Platform <span class="text-gradient-primary">Capabilities</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Deep dive into the tools being built for the Worksphere PyOs ecosystem. <br><span class="text-brand-secondary text-sm">Note: All features are currently under active development.</span></p>
+            </div>
+
+            <!-- Detailed IDE Section -->
+            <div class="container mx-auto px-4 mb-32 reveal">
+                <div class="glass-card p-1 rounded-2xl overflow-hidden">
+                    <div class="bg-[#0D1117] rounded-xl overflow-hidden shadow-2xl">
+                        <!-- Mac Bar -->
+                        <div class="mockup-header justify-between">
+                            <div class="flex gap-1.5"><div class="mockup-dot bg-red-500"></div><div class="mockup-dot bg-yellow-500"></div><div class="mockup-dot bg-green-500"></div></div>
+                            <div class="text-[10px] text-gray-500 font-mono">Worksphere PyOs Workspace</div>
+                            <div class="flex gap-2 text-gray-400 text-xs"><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                        </div>
+                        <!-- Complex 3-pane layout -->
+                        <div class="flex h-[600px]">
+                            <!-- Left sidebar -->
+                            <div class="w-64 border-r border-white/5 bg-[#010409] flex flex-col hidden md:flex">
+                                <div class="p-3 border-b border-white/5 text-xs font-bold text-gray-400 uppercase tracking-wider">Explorer</div>
+                                <div class="flex-1 p-2 space-y-1 text-sm font-mono text-gray-400">
+                                    <div class="flex items-center gap-2 px-2 py-1 bg-white/5 rounded text-white"><i class="fa-solid fa-folder-open text-brand-primary"></i> src</div>
+                                    <div class="flex items-center gap-2 px-2 py-1 ml-4"><i class="fa-brands fa-python text-blue-400"></i> autonomous_nav.py</div>
+                                    <div class="flex items-center gap-2 px-2 py-1 ml-4"><i class="fa-brands fa-python text-blue-400"></i> pid_controller.py</div>
+                                    <div class="flex items-center gap-2 px-2 py-1"><i class="fa-solid fa-folder text-brand-secondary"></i> config</div>
+                                    <div class="flex items-center gap-2 px-2 py-1 ml-4"><i class="fa-solid fa-gear text-gray-500"></i> robot_params.yaml</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Main Editor -->
+                            <div class="flex-1 flex flex-col bg-[#0D1117]">
+                                <div class="flex bg-[#010409] border-b border-white/5">
+                                    <div class="px-4 py-2 border-r border-white/5 border-t-2 border-t-brand-primary bg-[#0D1117] text-xs font-mono text-white flex items-center gap-2">autonomous_nav.py <i class="fa-solid fa-times text-[10px] text-gray-500"></i></div>
+                                </div>
+                                <div class="flex-1 p-6 font-mono text-sm text-gray-300 relative overflow-hidden">
+                                    <div><span class="syn-com"># A* Pathfinding implementation for PyOs Rover</span></div>
+                                    <div><span class="syn-kw">class</span> <span class="syn-fn">Navigator</span>:</div>
+                                    <div class="ml-4"><span class="syn-kw">def</span> <span class="syn-fn">__init__</span>(self, grid_map):</div>
+                                    <div class="ml-8">self.map = grid_map</div>
+                                    <div class="ml-8">self.path = []</div>
+                                    <br>
+                                    <div class="ml-4"><span class="syn-kw">def</span> <span class="syn-fn">find_path</span>(self, start, goal):</div>
+                                    <div class="ml-8 text-gray-500 italic"># AI Suggestion generated here</div>
+                                    <div class="ml-8 bg-brand-secondary/10 border-l-2 border-brand-secondary pl-2 py-1 text-brand-secondary text-xs">
+                                        open_set = PriorityQueue()<br>
+                                        open_set.put((0, start))<br>
+                                        came_from = {}
+                                    </div>
+                                    
+                                    <!-- AI Assistant Floating Panel -->
+                                    <div class="absolute bottom-6 right-6 w-80 glass-card rounded-xl p-4 border border-brand-primary/40 shadow-2xl">
+                                        <div class="flex items-center gap-2 mb-3 border-b border-white/10 pb-2">
+                                            <i class="fa-solid fa-wand-magic-sparkles text-brand-primary"></i>
+                                            <span class="font-bold text-sm text-white">PyOs Assistant</span>
+                                        </div>
+                                        <p class="text-xs text-gray-300 mb-3">I noticed you're writing a pathfinding algorithm. Would you like me to insert an optimized A* implementation tailored for grid arrays?</p>
+                                        <div class="flex gap-2">
+                                            <button class="flex-1 bg-brand-primary/20 text-brand-primary hover:bg-brand-primary/30 py-1.5 rounded text-xs font-bold transition">Accept</button>
+                                            <button class="flex-1 bg-white/5 text-gray-400 hover:bg-white/10 py-1.5 rounded text-xs font-bold transition">Decline</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <i class="fa-solid fa-cloud text-3xl text-brand-primary mb-4"></i>
+                        <h4 class="font-bold text-white mb-2">Hybrid Development Platform</h4>
+                        <p class="text-sm text-gray-400">Worksphere PyOs combines local performance with cloud-powered collaboration and community features. This allows users to build, simulate, collaborate, and share projects without being locked into a fully cloud-based workflow.</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fa-solid fa-brain text-3xl text-brand-secondary mb-4"></i>
+                        <h4 class="font-bold text-white mb-2">Contextual AI</h4>
+                        <p class="text-sm text-gray-400">An AI assistant trained specifically on robotics libraries (ROS, OpenCV) to help debug syntax.</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fa-solid fa-users text-3xl text-blue-400 mb-4"></i>
+                        <h4 class="font-bold text-white mb-2">Real-time Collaboration</h4>
+                        <p class="text-sm text-gray-400">Multiple users can edit the same file, view the same terminal, and control the same simulator.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPEN SOURCE VS PRIVATE PROJECTS -->
+            <div class="container mx-auto px-4 mb-32 reveal">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-card p-8 rounded-2xl border-white/5 flex flex-col justify-center items-start">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-xl mb-4">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Open Source Collaboration</h3>
+                        <p class="text-gray-400 text-sm">Build and contribute to community robotics projects and build together in a shared cloud environment.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-white/5 flex flex-col justify-center items-start">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl mb-4">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Private Workspaces</h3>
+                        <p class="text-gray-400 text-sm">Keep personal, academic, and commercial projects secure while maintaining full access to the cloud ecosystem.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-white/5 flex flex-col justify-center items-start">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 text-xl mb-4">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Future Marketplace</h3>
+                        <p class="text-gray-400 text-sm">A future ecosystem for sharing robotics projects, robot designs, libraries, simulation environments, and educational resources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAD Workspace Section -->
+            <div class="container mx-auto px-4 mb-32 reveal">
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                    <div class="lg:w-1/3">
+                        <h3 class="text-3xl font-display font-bold text-white mb-4">Integrated <span class="text-gradient-secondary">Browser CAD</span></h3>
+                        <p class="text-gray-400 mb-6 text-lg">Design robot chassis, 3D print mounts, and verify mechanical fits directly alongside your Python code. No heavy desktop software needed.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-cube text-brand-secondary"></i> Parametric solid modeling</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-link text-brand-secondary"></i> Kinematic joint assemblies</li>
+                            <li class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-file-export text-brand-secondary"></i> Direct URDF/SDF export to simulator</li>
+                        </ul>
+                    </div>
+                    <div class="lg:w-2/3 w-full">
+                        <div class="mockup-container border-brand-secondary/20 shadow-2xl shadow-black/60 overflow-hidden flex flex-col font-sans relative" style="height: 500px;">
+                            
+                            <!-- CAD Header -->
+                            <div class="cad-header">
+                                <div class="flex gap-1.5 mr-6"><div class="mockup-dot bg-red-500"></div><div class="mockup-dot bg-yellow-500"></div><div class="mockup-dot bg-green-500"></div></div>
+                                <div class="text-[11px] text-gray-300 font-medium flex gap-4 hidden sm:flex">
+                                    <span class="hover:text-white cursor-pointer">File</span> <span class="hover:text-white cursor-pointer">Edit</span> <span class="hover:text-white cursor-pointer">Create</span> <span class="hover:text-white cursor-pointer">Modify</span> <span class="hover:text-white cursor-pointer">Assemble</span>
+                                </div>
+                                <div class="ml-auto text-[10px] text-gray-500 font-mono flex items-center gap-2">
+                                    <i class="fa-solid fa-cloud text-brand-primary"></i> Rover_Chassis_v2.step
+                                </div>
+                            </div>
+
+                            <!-- CAD Toolbar -->
+                            <div class="cad-toolbar">
+                                <div class="flex gap-1 border-r border-[#323232] pr-4">
+                                    <div class="tool-btn active" title="Sketch"><i class="fa-solid fa-pen-nib"></i></div>
+                                    <div class="tool-btn" title="Extrude"><i class="fa-solid fa-cube"></i></div>
+                                    <div class="tool-btn" title="Revolve"><i class="fa-solid fa-rotate"></i></div>
+                                    <div class="tool-btn" title="Hole"><i class="fa-solid fa-circle-dot"></i></div>
+                                </div>
+                                <div class="flex gap-1 border-r border-[#323232] px-4 hidden sm:flex">
+                                    <div class="tool-btn" title="Fillet"><i class="fa-solid fa-bezier-curve"></i></div>
+                                    <div class="tool-btn" title="Chamfer"><i class="fa-solid fa-slash"></i></div>
+                                    <div class="tool-btn" title="Shell"><i class="fa-regular fa-square"></i></div>
+                                </div>
+                                <div class="flex gap-1 pl-4">
+                                    <div class="tool-btn" title="Joint"><i class="fa-solid fa-link"></i></div>
+                                    <div class="tool-btn" title="Rigid Group"><i class="fa-solid fa-object-group"></i></div>
+                                </div>
+                                <div class="ml-auto flex gap-2 text-[10px] text-gray-400">
+                                    <div class="px-3 py-1.5 bg-[#1A1A1A] rounded border border-[#323232] cursor-pointer hover:bg-[#2A2C31] transition-colors"><i class="fa-solid fa-ruler-combined mr-1"></i> Inspect</div>
+                                </div>
+                            </div>
+
+                            <!-- CAD Body -->
+                            <div class="flex flex-1 overflow-hidden">
+                                
+                                <!-- Browser Tree -->
+                                <div class="cad-sidebar hidden md:flex">
+                                    <div class="px-3 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider border-b border-[#323232] bg-[#1A1B1E] flex justify-between items-center">
+                                        <span>Browser</span>
+                                        <i class="fa-solid fa-magnifying-glass hover:text-white cursor-pointer"></i>
+                                    </div>
+                                    <div class="flex-1 overflow-y-auto py-2">
+                                        <div class="tree-item"><i class="fa-solid fa-caret-down text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-cubes text-brand-secondary"></i> <span>Rover_Assembly</span> <i class="fa-regular fa-eye ml-auto text-gray-600 hover:text-white"></i></div>
+                                        <div class="tree-item pl-6"><i class="fa-solid fa-caret-right text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-folder text-yellow-600"></i> <span>Document Settings</span></div>
+                                        <div class="tree-item pl-6"><i class="fa-solid fa-caret-right text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-folder text-yellow-600"></i> <span>Named Views</span></div>
+                                        <div class="tree-item pl-6"><i class="fa-solid fa-caret-down text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-folder text-yellow-600"></i> <span>Origin</span></div>
+                                        <div class="tree-item pl-10"><i class="fa-solid fa-eye-slash text-gray-600 w-2"></i> <span class="pl-2">O</span></div>
+                                        <div class="tree-item pl-10"><i class="fa-solid fa-eye-slash text-gray-600 w-2"></i> <span class="pl-2">XY</span></div>
+                                        <div class="tree-item pl-6 active"><i class="fa-solid fa-caret-down text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-cube text-brand-secondary"></i> <span>Base_Plate:1</span> <i class="fa-solid fa-thumbtack ml-auto text-gray-500 text-[10px]" title="Grounded"></i></div>
+                                        <div class="tree-item pl-10"><i class="fa-solid fa-cube text-gray-500"></i> <span class="pl-1 text-white">Body1</span> <i class="fa-regular fa-eye ml-auto text-gray-600"></i></div>
+                                        <div class="tree-item pl-6"><i class="fa-solid fa-caret-right text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-cube text-gray-500"></i> <span>Motor_Mount:1</span> <i class="fa-regular fa-eye ml-auto text-gray-600 hover:text-white"></i></div>
+                                        <div class="tree-item pl-6"><i class="fa-solid fa-caret-right text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-cube text-gray-500"></i> <span>Motor_Mount:2</span> <i class="fa-regular fa-eye ml-auto text-gray-600 hover:text-white"></i></div>
+                                        <div class="tree-item pl-6"><i class="fa-solid fa-caret-right text-gray-500 text-[8px] w-2"></i> <i class="fa-solid fa-link text-blue-400"></i> <span>Joints</span></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Viewport -->
+                                <div class="cad-viewport">
+                                    <div class="absolute top-2 right-2 z-20 bg-black/60 backdrop-blur text-[10px] px-2 py-1 rounded border border-brand-secondary/30 text-brand-secondary shadow-[0_0_10px_rgba(176,38,255,0.2)]">Concept Design</div>
+                                    <div class="cad-grid opacity-60"></div>
+                                    
+                                    <!-- 3D Object Mockup (CSS Isometric) -->
+                                    <div class="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+                                        <!-- Base Plate -->
+                                        <div class="w-48 h-32 md:w-64 md:h-40 bg-gray-600/90 border border-gray-400 shadow-2xl relative transition-transform duration-500 hover:scale-105" style="transform: perspective(800px) rotateX(60deg) rotateZ(45deg);">
+                                            
+                                            <!-- Cutouts / Mounting Holes -->
+                                            <div class="absolute top-4 left-4 w-4 h-4 md:w-6 md:h-6 rounded-full bg-[#151619] shadow-[inset_0_4px_6px_rgba(0,0,0,0.8)] border border-gray-500"></div>
+                                            <div class="absolute top-4 right-4 w-4 h-4 md:w-6 md:h-6 rounded-full bg-[#151619] shadow-[inset_0_4px_6px_rgba(0,0,0,0.8)] border border-gray-500"></div>
+                                            <div class="absolute bottom-4 left-4 w-4 h-4 md:w-6 md:h-6 rounded-full bg-[#151619] shadow-[inset_0_4px_6px_rgba(0,0,0,0.8)] border border-gray-500"></div>
+                                            <div class="absolute bottom-4 right-4 w-4 h-4 md:w-6 md:h-6 rounded-full bg-[#151619] shadow-[inset_0_4px_6px_rgba(0,0,0,0.8)] border border-gray-500"></div>
+                                            
+                                            <!-- Central Actuator Pattern -->
+                                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 border-2 border-dashed border-gray-400/50 rounded-full flex items-center justify-center">
+                                                <div class="w-2 h-2 rounded-full bg-brand-secondary shadow-[0_0_8px_rgba(139,92,246,0.6)]"></div>
+                                            </div>
+
+                                            <!-- Mount Bracket Illusion -->
+                                            <div class="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 w-6 h-16 md:w-8 md:h-20 bg-gradient-to-b from-brand-secondary to-purple-800 border border-brand-secondary/50 shadow-[15px_15px_30px_rgba(0,0,0,0.7)]" style="transform: translateZ(30px) rotateY(-90deg) rotateX(25deg) skewY(-25deg); transform-origin: bottom center;">
+                                                <div class="absolute top-2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-black/50 border border-brand-secondary"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3D Gizmo Axis -->
+                                    <div class="absolute bottom-6 left-6 w-16 h-16 pointer-events-none">
+                                        <div class="absolute bottom-0 left-0 w-10 h-0.5 bg-red-500 transform origin-left shadow-[0_0_5px_red]"></div>
+                                        <div class="absolute bottom-0 left-0 w-0.5 h-10 bg-green-500 transform origin-bottom shadow-[0_0_5px_green]"></div>
+                                        <div class="absolute bottom-0 left-0 w-8 h-0.5 bg-blue-500 transform origin-left -rotate-45 shadow-[0_0_5px_blue]"></div>
+                                        <span class="absolute bottom-0 left-[42px] text-[9px] text-red-500 font-mono font-bold">X</span>
+                                        <span class="absolute -top-[5px] left-2 text-[9px] text-green-500 font-mono font-bold">Y</span>
+                                        <span class="absolute bottom-[22px] left-[22px] text-[9px] text-blue-500 font-mono font-bold">Z</span>
+                                    </div>
+
+                                    <!-- View Cube (Fusion 360 Style) -->
+                                    <div class="absolute top-8 right-8 w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-gray-700 to-gray-800 border border-gray-500/50 shadow-2xl transform rotate-45 cursor-pointer hover:from-gray-600 hover:to-gray-700 transition-colors flex items-center justify-center group z-10">
+                                        <div class="transform -rotate-45 text-[8px] md:text-[9px] font-bold text-white tracking-widest group-hover:text-brand-primary">TOP</div>
+                                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-[6px] md:text-[7px] text-gray-400 transform -rotate-45 font-bold hover:text-white">N</div>
+                                        <div class="absolute top-1/2 -right-3 -translate-y-1/2 text-[6px] md:text-[7px] text-gray-400 transform -rotate-45 font-bold hover:text-white">E</div>
+                                        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 text-[6px] md:text-[7px] text-gray-400 transform -rotate-45 font-bold hover:text-white">S</div>
+                                        <div class="absolute top-1/2 -left-3 -translate-y-1/2 text-[6px] md:text-[7px] text-gray-400 transform -rotate-45 font-bold hover:text-white">W</div>
+                                    </div>
+                                    
+                                    <!-- Properties Overlay Panel -->
+                                    <div class="absolute bottom-6 right-6 bg-[#1E1F22]/95 border border-brand-secondary/40 rounded shadow-2xl p-3 text-[11px] backdrop-blur w-48 hidden md:block">
+                                        <div class="font-bold text-white mb-2 border-b border-[#323232] pb-1 flex justify-between items-center">
+                                            <span>Base_Plate:1</span>
+                                            <i class="fa-solid fa-sliders text-gray-500 hover:text-white cursor-pointer"></i>
+                                        </div>
+                                        <div class="flex justify-between text-gray-400 py-1 border-b border-white/5"><span>Material</span><span class="text-white font-medium">Alu 6061-T6</span></div>
+                                        <div class="flex justify-between text-gray-400 py-1 border-b border-white/5"><span>Mass</span><span class="text-white font-mono">124.5 g</span></div>
+                                        <div class="flex justify-between text-gray-400 py-1"><span>Volume</span><span class="text-white font-mono">4.5e4 mm³</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Parametric Timeline -->
+                            <div class="cad-timeline relative z-20 overflow-x-hidden">
+                                <i class="fa-solid fa-backward-step text-[10px] text-gray-500 hover:text-white cursor-pointer ml-1"></i>
+                                <i class="fa-solid fa-play text-[10px] text-gray-400 hover:text-white cursor-pointer mx-1"></i>
+                                <i class="fa-solid fa-forward-step text-[10px] text-gray-500 hover:text-white cursor-pointer mr-2"></i>
+                                <div class="w-px h-4 bg-[#323232] mr-2"></div>
+                                <div class="w-6 h-6 bg-[#2A2C31] border border-brand-secondary/50 rounded flex items-center justify-center text-[10px] text-brand-secondary shadow-[0_2px_4px_rgba(0,0,0,0.3)] hover:bg-[#323232] cursor-pointer" title="Sketch 1"><i class="fa-solid fa-pen-nib"></i></div>
+                                <div class="w-4 h-px bg-brand-secondary/50"></div>
+                                <div class="w-6 h-6 bg-[#2A2C31] border border-gray-600 rounded flex items-center justify-center text-[10px] text-gray-400 hover:border-brand-primary hover:text-brand-primary cursor-pointer transition-colors" title="Extrude 1"><i class="fa-solid fa-cube"></i></div>
+                                <div class="w-4 h-px bg-[#323232]"></div>
+                                <div class="w-6 h-6 bg-[#2A2C31] border border-gray-600 rounded flex items-center justify-center text-[10px] text-gray-400 hover:border-brand-primary hover:text-brand-primary cursor-pointer transition-colors" title="Fillet 1"><i class="fa-solid fa-bezier-curve"></i></div>
+                                <div class="w-4 h-px bg-[#323232]"></div>
+                                <div class="w-6 h-6 bg-[#2A2C31] border border-gray-600 rounded flex items-center justify-center text-[10px] text-gray-400 hover:border-brand-primary hover:text-brand-primary cursor-pointer transition-colors" title="Hole 1"><i class="fa-solid fa-circle-dot"></i></div>
+                                <div class="flex-1"></div>
+                                <div class="w-16 h-1.5 bg-[#151619] rounded-full mr-2 relative">
+                                    <div class="absolute top-1/2 -translate-y-1/2 right-0 w-3 h-3 rounded-full bg-gray-400 shadow-[0_0_0_2px_#1E1F22] cursor-pointer hover:bg-white transition-colors"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center pb-24">
+                <p class="text-gray-400 mb-6">Are you a teacher, developer, or school administrator interested in piloting PyOs?</p>
+                <a href="#waitlist" class="nav-link px-8 py-4 rounded-xl border border-brand-primary text-brand-primary font-bold hover:bg-brand-primary/10 transition-colors inline-block">Partner With PyOs</a>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: RESOURCES HUB                        -->
+        <!-- ========================================== -->
+        <section id="page-resources" class="page-view hidden">
+            <div class="pt-32 pb-12 container mx-auto px-4 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-secondary/10 border border-brand-secondary/20 text-brand-secondary text-xs font-bold uppercase tracking-widest mb-4">Learning Hub</div>
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">Robotics <span class="text-gradient-secondary">Resources</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Download premium guides, roadmaps, and project blueprints to accelerate your robotics journey.</p>
+            </div>
+
+            <div class="container mx-auto px-4 max-w-6xl pb-16">
+                
+                <!-- USER DASHBOARD (Hidden for guests) -->
+                <div id="auth-dashboard" class="hidden mb-16 glass-panel rounded-3xl p-8 border-brand-primary/20 relative overflow-hidden reveal active">
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-primary/5 to-transparent"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                        <div>
+                            <p class="text-sm text-brand-primary font-mono mb-1">MEMBER AREA</p>
+                            <h2 class="text-2xl font-bold text-white mb-2">Welcome back, <span id="dash-user-name" class="text-gradient-primary">Innovator</span></h2>
+                            <p class="text-gray-400 text-sm">Access your downloaded resources and explore new materials.</p>
+                            <button onclick="handleSignOut()" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-primary/50 hover:bg-white/10 transition-all text-xs font-bold uppercase tracking-wider">
+                                Sign out <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-4 text-center">
+                            <div class="bg-black/30 rounded-xl p-4 border border-white/5 min-w-[100px]">
+                                <div id="dash-stat-downloads" class="text-3xl font-display font-bold text-white mb-1">0</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">Downloaded</div>
+                            </div>
+                            <div class="bg-black/30 rounded-xl p-4 border border-white/5 min-w-[100px]">
+                                <div id="dash-stat-available" class="text-3xl font-display font-bold text-brand-primary mb-1">3</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">Available</div>
+                            </div>
+                            <div class="bg-black/30 rounded-xl p-4 border border-white/5 min-w-[100px] hidden md:block">
+                                <div class="text-xl font-display font-bold text-brand-secondary mb-1">Next Wk</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">New Resources</div>
+                            </div>
+                            <div class="bg-black/30 rounded-xl p-4 border border-white/5 min-w-[100px] hidden md:block">
+                                <div class="text-xl font-display font-bold text-brand-success mb-1">Live</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">Community</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESOURCES GRID -->
+                <div id="resources-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal active">
+                    <!-- Cards will be injected by JavaScript -->
+                </div>
+            </div>
+
+            <!-- COMMUNITY SECTION IN RESOURCES -->
+            <section class="py-24 relative overflow-hidden border-t border-white/5 bg-brand-surface/30">
+                <div class="container mx-auto px-4 max-w-4xl text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-brand-primary to-brand-secondary rounded-2xl p-[1px] mb-6 shadow-[0_0_30px_rgba(59,130,246,0.3)]">
+                        <div class="w-full h-full bg-brand-surface rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-users-rays text-2xl text-white"></i>
+                        </div>
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-4 text-white">Join The PyOs <span class="text-gradient-primary">Community</span></h2>
+                    <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">Get free robotics resources, future project guides, product updates, and connect with other builders on our learning paths.</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 text-left">
+                        <div class="glass-panel p-4 rounded-xl border-white/5 flex items-start gap-3">
+                            <i class="fa-solid fa-book-open text-brand-primary mt-1"></i>
+                            <div>
+                                <h4 class="text-white text-sm font-bold mb-1">Free Resources</h4>
+                                <p class="text-gray-500 text-xs">Guides & roadmaps</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl border-white/5 flex items-start gap-3">
+                            <i class="fa-solid fa-robot text-brand-secondary mt-1"></i>
+                            <div>
+                                <h4 class="text-white text-sm font-bold mb-1">Project Guides</h4>
+                                <p class="text-gray-500 text-xs">Step-by-step builds</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl border-white/5 flex items-start gap-3">
+                            <i class="fa-solid fa-bell text-brand-success mt-1"></i>
+                            <div>
+                                <h4 class="text-white text-sm font-bold mb-1">Product Updates</h4>
+                                <p class="text-gray-500 text-xs">Early platform access</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl border-white/5 flex items-start gap-3">
+                            <i class="fa-solid fa-network-wired text-orange-400 mt-1"></i>
+                            <div>
+                                <h4 class="text-white text-sm font-bold mb-1">Learning Paths</h4>
+                                <p class="text-gray-500 text-xs">Structured curriculum</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#community" class="nav-link px-8 py-4 rounded-xl btn-primary text-white font-bold text-lg inline-flex items-center gap-2">
+                        Join Community <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </section>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: RESOURCE DETAILS                     -->
+        <!-- ========================================== -->
+        <section id="page-resource-details" class="page-view hidden">
+            <div class="pt-32 pb-24 container mx-auto px-4 max-w-4xl">
+                <button onclick="window.location.hash='#resources'" class="mb-8 text-gray-400 hover:text-white transition-colors flex items-center gap-2 text-sm font-medium">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Resources
+                </button>
+                
+                <div id="resource-detail-content" class="glass-card rounded-3xl p-6 md:p-10 border-white/10">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: ROADMAP                              -->
+        <!-- ========================================== -->
+        <section id="page-roadmap" class="page-view hidden">
+            <div class="pt-32 pb-20 container mx-auto px-4 text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">The Path to <span class="text-gradient-primary">Launch</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">We are building openly and taking community feedback every step of the way.</p>
+            </div>
+
+            <div class="container mx-auto px-4 max-w-3xl pb-32">
+                <div class="relative border-l-2 border-brand-primary/30 ml-4 md:ml-1/2">
+                    
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-primary shadow-[0_0_15px_#00F0FF] -left-[9px] top-1"></div>
+                        <span class="text-brand-primary font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 1</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Python Robotics IDE</h3>
+                        <p class="text-gray-400">Launch of the core cloud-based IDE with auto-completion and specialized packages pre-installed.</p>
+                    </div>
+
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-gray-500 -left-[9px] top-1"></div>
+                        <span class="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 2</span>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">Simulation Environment</h3>
+                        <p class="text-gray-500">Deploying the high-fidelity 3D physics engine directly to the browser for instant code testing.</p>
+                    </div>
+
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-gray-500 -left-[9px] top-1"></div>
+                        <span class="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 3</span>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">Browser CAD Workspace</h3>
+                        <p class="text-gray-500">Adding integrated parametric design tools for modifying and adapting robotic structures natively.</p>
+                    </div>
+                    
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-gray-500 -left-[9px] top-1"></div>
+                        <span class="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 4</span>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">Community Collaboration</h3>
+                        <p class="text-gray-500">Introducing multi-player editing, shared simulations, and real-time terminal viewing.</p>
+                    </div>
+
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-gray-500 -left-[9px] top-1"></div>
+                        <span class="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 5</span>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">Open Source Project Hub</h3>
+                        <p class="text-gray-500">A central repository system designed specifically for forking and combining robotics projects.</p>
+                    </div>
+
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-gray-500 -left-[9px] top-1"></div>
+                        <span class="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 6</span>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">Project Marketplace</h3>
+                        <p class="text-gray-500">An ecosystem to share and discover premium models, algorithms, and custom environments.</p>
+                    </div>
+
+                    <div class="mb-12 relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-gray-500 -left-[9px] top-1"></div>
+                        <span class="text-gray-500 font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 7</span>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">Educational Ecosystem</h3>
+                        <p class="text-gray-500">Custom classroom dashboards, assignment pipelines, and grading integration for educators.</p>
+                    </div>
+
+                    <div class="relative pl-8 reveal">
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-surface border-2 border-brand-secondary -left-[9px] top-1"></div>
+                        <span class="text-brand-secondary font-mono text-xs font-bold uppercase tracking-widest mb-1 block">Phase 8</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Global Robotics Network</h3>
+                        <p class="text-gray-400">Connecting schools, clubs, engineers, and companies worldwide on a unified innovation standard.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: COMMUNITY                            -->
+        <!-- ========================================== -->
+        <section id="page-community" class="page-view hidden">
+            <div class="pt-32 pb-20 container mx-auto px-4 text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">The Community <span class="text-gradient-secondary">Behind Innovation</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">PyOs is more than software. It is a growing ecosystem of students, engineers, researchers, educators, developers, and robotics enthusiasts working together.</p>
+            </div>
+
+            <div class="container mx-auto px-4 max-w-5xl pb-32">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Community Cards -->
+                    <div class="glass-card p-10 rounded-3xl border-brand-primary/20 reveal">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary text-2xl mb-6">
+                            <i class="fa-brands fa-osi"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Open Source Projects</h3>
+                        <p class="text-gray-400 leading-relaxed">Build robotics projects with contributors from around the world. Fork codebases, collaborate on complex kinematics, and push the boundaries of what's possible together.</p>
+                    </div>
+
+                    <div class="glass-card p-10 rounded-3xl border-brand-secondary/20 reveal delay-100">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-secondary/10 flex items-center justify-center text-brand-secondary text-2xl mb-6">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Private Projects</h3>
+                        <p class="text-gray-400 leading-relaxed">Keep personal, academic, and commercial projects entirely secure and private while maintaining full access to the cloud testing ecosystem.</p>
+                    </div>
+
+                    <div class="glass-card p-10 rounded-3xl border-brand-success/20 reveal">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-success/10 flex items-center justify-center text-brand-success text-2xl mb-6">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Community Hub</h3>
+                        <p class="text-gray-400 leading-relaxed">Connect with students, engineers, educators, researchers, and creators. Ask questions, troubleshoot code, and share your robotics knowledge.</p>
+                    </div>
+
+                    <div class="glass-card p-10 rounded-3xl border-orange-500/20 reveal delay-100">
+                        <div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-400 text-2xl mb-6">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Project Showcase</h3>
+                        <p class="text-gray-400 leading-relaxed">Share your finished projects, discover groundbreaking innovations, and learn directly from the source code of the brightest minds in the community.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center reveal">
+                    <a href="#waitlist" class="nav-link px-8 py-4 rounded-xl btn-primary text-white font-bold text-lg inline-flex items-center gap-2">
+                        Join Our Discord Waitlist <i class="fa-brands fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: ABOUT                                -->
+        <!-- ========================================== -->
+        <section id="page-about" class="page-view hidden">
+            <div class="pt-32 pb-20 container mx-auto px-4 text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">About <span class="text-gradient-primary">Worksphere</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">We are on a mission to democratize robotics education and engineering.</p>
+            </div>
+
+            <div class="container mx-auto px-4 max-w-5xl pb-32">
+                <div class="glass-card p-8 md:p-12 rounded-3xl border-white/10 reveal mb-16">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 class="font-display text-3xl font-bold text-white mb-6">Meet The Founder</h2>
+                            <div class="space-y-4 text-gray-400 leading-relaxed">
+                                <p>Worksphere PyOs was born out of frustration and curiosity.</p>
+                                <p>"As a robotics student, I saw brilliant peers give up on robotics not because the math was too hard, but because configuring the software environment was a nightmare."</p>
+                                <p>The vision is to eliminate the friction between having an idea and seeing a robot execute it. By bringing the entire toolchain into the browser, we allow builders to focus entirely on innovation.</p>
+                            </div>
+                            <div class="mt-8">
+                                <h4 class="text-white font-bold mb-2">Mission</h4>
+                                <p class="text-sm text-gray-400 border-l-2 border-brand-primary pl-4">To make advanced robotics development accessible to anyone with a browser.</p>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="text-white font-bold mb-2">Vision</h4>
+                                <p class="text-sm text-gray-400 border-l-2 border-brand-secondary pl-4">To become the universal operating standard for robotics learning and innovation.</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <!-- Premium Certificate Placeholder -->
+                            <div class="w-full max-w-sm aspect-[4/3] glass-panel rounded-xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-6 relative overflow-hidden flex flex-col justify-center items-center text-center">
+                                <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-transparent"></div>
+                                <i class="fa-solid fa-award text-5xl text-yellow-500 mb-4 drop-shadow-[0_0_15px_rgba(234,179,8,0.5)]"></i>
+                                <h4 class="text-white font-serif text-xl tracking-widest uppercase mb-2">Robotics Certificate</h4>
+                                <div class="w-16 h-px bg-white/30 mb-4"></div>
+                                <p class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Founding Engineer</p>
+                                <p class="text-xs text-gray-500 mt-4 italic">Verification of Expertise</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: CONTACT                              -->
+        <!-- ========================================== -->
+        <section id="page-contact" class="page-view hidden">
+            <div class="pt-32 pb-20 container mx-auto px-4 text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">Get in <span class="text-gradient-primary">Touch</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Whether you're a school looking to partner or a developer wanting to contribute, we'd love to hear from you.</p>
+            </div>
+
+            <div class="container mx-auto px-4 max-w-2xl pb-32">
+                <div class="glass-card p-8 md:p-10 rounded-3xl border-white/10 reveal">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); showToast('Message sent! Our team will reach out soon.'); this.reset();">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Name</label>
+                                <input type="text" required class="w-full input-premium rounded-xl px-4 py-3 text-sm" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Email</label>
+                                <input type="email" required class="w-full input-premium rounded-xl px-4 py-3 text-sm" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-2">Inquiry Type</label>
+                            <select required class="w-full input-premium rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer">
+                                <option value="" disabled selected class="text-gray-500">Select reason for contact...</option>
+                                <option value="general" class="bg-brand-surface text-white">General Inquiry</option>
+                                <option value="school" class="bg-brand-surface text-white">School / University Partnership</option>
+                                <option value="media" class="bg-brand-surface text-white">Media Request</option>
+                                <option value="community" class="bg-brand-surface text-white">Community Collaboration</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-2">Message</label>
+                            <textarea required rows="5" class="w-full input-premium rounded-xl px-4 py-3 text-sm resize-none" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-bold text-lg mt-4 shadow-lg shadow-black/20">
+                            Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE: WAITLIST (Dedicated)                 -->
+        <!-- ========================================== -->
+        <section id="page-waitlist" class="page-view hidden">
+            <div class="pt-32 pb-32 container mx-auto px-4 flex justify-center items-center min-h-[80vh]">
+                <div class="max-w-xl w-full glass-card p-8 md:p-12 rounded-3xl border border-brand-primary/30 shadow-[0_0_50px_rgba(0,240,255,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-primary to-brand-secondary"></div>
+                    
+                    <div class="text-center mb-8">
+                        <h1 class="font-display text-3xl font-bold text-white mb-2">Join the Founding Testers</h1>
+                        <p class="text-gray-400 text-sm">Get priority access, shape the roadmap, and lock in exclusive pricing when we launch.</p>
+                    </div>
+
+                    <form id="dedicated-waitlist-form" class="space-y-5" onsubmit="handleWaitlist(event, 'dedicated-waitlist-form')">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">First Name</label>
+                                <input type="text" required class="w-full input-premium rounded-lg px-4 py-3 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Last Name</label>
+                                <input type="text" required class="w-full input-premium rounded-lg px-4 py-3 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Work or School Email</label>
+                            <input type="email" required class="w-full input-premium rounded-lg px-4 py-3 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">What best describes you?</label>
+                            <select required class="w-full input-premium rounded-lg px-4 py-3 text-sm appearance-none cursor-pointer">
+                                <option value="" disabled selected class="text-gray-500">Select...</option>
+                                <option value="student" class="bg-brand-surface text-white">Student</option>
+                                <option value="school" class="bg-brand-surface text-white">School</option>
+                                <option value="college" class="bg-brand-surface text-white">College</option>
+                                <option value="engineer" class="bg-brand-surface text-white">Engineer</option>
+                                <option value="developer" class="bg-brand-surface text-white">Developer</option>
+                                <option value="researcher" class="bg-brand-surface text-white">Researcher</option>
+                                <option value="educator" class="bg-brand-surface text-white">Educator</option>
+                                <option value="robotics_enthusiast" class="bg-brand-surface text-white">Robotics Enthusiast</option>
+                                <option value="hobbyist" class="bg-brand-surface text-white">Hobbyist</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Organization / School (Optional)</label>
+                            <input type="text" class="w-full input-premium rounded-lg px-4 py-3 text-sm">
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-bold text-lg mt-6 shadow-lg shadow-black/20">
+                            Join The Waitlist <i class="fa-solid fa-rocket ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DOWNLOAD ACCESS MODAL -->
+    <div id="download-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDownloadModal()"></div>
+        <div class="relative w-full max-w-md glass-card rounded-3xl border border-brand-primary/30 shadow-2xl shadow-black/80 p-8 transform scale-95 opacity-0 transition-all duration-300" id="download-modal-content">
+            <button onclick="closeDownloadModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 mx-auto bg-brand-primary/20 rounded-full flex items-center justify-center mb-4 text-brand-primary text-xl">
+                    <i class="fa-solid fa-unlock-keyhole"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">Unlock Free Resources</h3>
+                <p class="text-gray-400 text-sm">Get instant access to robotics learning resources and join the PyOs community.</p>
+            </div>
+            
+            <form id="resource-signup-form" class="space-y-4" onsubmit="handleResourceSignup(event)">
+                <input type="hidden" id="pending-download-id" value="">
+                <div>
+                    <input type="text" id="res-name" required placeholder="Full Name" class="w-full input-premium rounded-xl px-4 py-3 text-sm">
+                </div>
+                <div>
+                    <input type="email" id="res-email" required placeholder="Email Address" class="w-full input-premium rounded-xl px-4 py-3 text-sm">
+                </div>
+                <div>
+                    <input type="tel" id="res-phone" required placeholder="Contact Number" class="w-full input-premium rounded-xl px-4 py-3 text-sm">
+                </div>
+                <div>
+                    <select id="res-type" required class="w-full input-premium rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer">
+                        <option value="" disabled selected class="text-gray-500">Select User Type</option>
+                        <option value="student" class="bg-brand-surface text-white">Student</option>
+                        <option value="school" class="bg-brand-surface text-white">School</option>
+                        <option value="college" class="bg-brand-surface text-white">College</option>
+                        <option value="engineer" class="bg-brand-surface text-white">Engineer</option>
+                        <option value="researcher" class="bg-brand-surface text-white">Researcher</option>
+                        <option value="developer" class="bg-brand-surface text-white">Developer</option>
+                        <option value="educator" class="bg-brand-surface text-white">Educator</option>
+                        <option value="robotics_enthusiast" class="bg-brand-surface text-white">Robotics Enthusiast</option>
+                        <option value="hobbyist" class="bg-brand-surface text-white">Hobbyist</option>
+                    </select>
+                </div>
+                <div class="flex items-start gap-3 pt-2">
+                    <input type="checkbox" id="res-agree" required class="mt-1 w-4 h-4 rounded border-gray-600 text-brand-primary focus:ring-brand-primary bg-black/50">
+                    <label for="res-agree" class="text-xs text-gray-400 leading-relaxed">I agree to receive updates about PyOs and future robotics resources.</label>
+                </div>
+                <button type="submit" class="w-full py-4 rounded-xl btn-primary text-white font-bold text-sm mt-4 flex items-center justify-center gap-2">
+                    Unlock Resource <i class="fa-solid fa-download"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="border-t border-white/10 bg-brand-bg pt-16 pb-8 relative z-20">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#home" class="nav-link flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-microchip text-brand-primary text-xl"></i>
+                        <span class="font-display font-bold text-xl text-white">Worksphere <span class="text-brand-primary font-mono text-sm uppercase">PyOs</span></span>
+                    </a>
+                    <p class="text-sm text-gray-500 max-w-sm mb-6 leading-relaxed">
+                        Building the ultimate cloud-based operating system for Python-powered robotics development, simulation, and education.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-primary transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-primary transition-all"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-primary transition-all"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#features" class="nav-link hover:text-brand-primary transition-colors">Features</a></li>
+                        <li><a href="#resources" class="nav-link hover:text-brand-primary transition-colors">Resources</a></li>
+                        <li><a href="#roadmap" class="nav-link hover:text-brand-primary transition-colors">Roadmap</a></li>
+                        <li><a href="#community" class="nav-link hover:text-brand-primary transition-colors">Community</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#about" class="nav-link hover:text-brand-primary transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="nav-link hover:text-brand-primary transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-brand-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-brand-primary transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600">
+                <p>&copy; 2026 Worksphere PyOs. Product under development.</p>
+                <p>Designed for innovators.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Polyfills for Supabase variables to prevent ReferenceErrors
+        const sb = window.sb || null;
+        const getSupabaseUser = window.getSupabaseUser || (async () => null);
+        const syncPendingProfile = window.syncPendingProfile || (async () => {});
+        const logDownload = window.logDownload || (async () => {});
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const SUPABASE_URL = window.SUPABASE_URL || '';
+            const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || '';
+            const supabaseEnabled = !!(window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY);
+            let sbLocal = null;
+            if (supabaseEnabled) {
+                try {
+                    sbLocal = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                } catch(e) {
+                    console.error("Supabase init error:", e);
+                }
+            }
+            const sb = sbLocal;
+
+            async function getSupabaseUser() {
+                if (!sb) return null;
+                const { data } = await sb.auth.getSession();
+                return data.session?.user || null;
+            }
+
+            async function syncPendingProfile(user) {
+                if (!sb || !user) return;
+                const str = localStorage.getItem('pyos_pending_profile');
+                if (!str) return;
+                let pending;
+                try {
+                    pending = JSON.parse(str);
+                } catch {
+                    localStorage.removeItem('pyos_pending_profile');
+                    return;
+                }
+                const payload = {
+                    id: user.id,
+                    email: pending.email || user.email || null,
+                    full_name: pending.name || null,
+                    phone: pending.phone || null,
+                    user_type: pending.type || null
+                };
+                const { error } = await sb.from('profiles').upsert(payload, { onConflict: 'id' });
+                if (!error) localStorage.removeItem('pyos_pending_profile');
+            }
+
+            async function logDownload(user, res) {
+                if (!sb || !user || !res) return;
+                await sb.from('resource_downloads').insert({
+                    user_id: user.id,
+                    resource_id: res.id,
+                    resource_title: res.title
+                });
+            }
+            
+            // --- 1. SPA Routing Logic ---
+            const pages = document.querySelectorAll('.page-view');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            function navigateTo(hash) {
+                const targetPageId = hash ? `page-${hash.substring(1)}` : 'page-home';
+                let found = false;
+
+                pages.forEach(page => {
+                    if (page.id === targetPageId) {
+                        page.classList.add('active');
+                        found = true;
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+
+                // Fallback to home if hash is invalid
+                if (!found) {
+                    document.getElementById('page-home').classList.add('active');
+                    history.pushState(null, null, '#home');
+                }
+                
+                // Scroll to top on navigation
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Re-trigger scroll animations for new page
+                setTimeout(initScrollReveal, 100);
+            }
+
+            // Listen for hash changes
+            window.addEventListener('hashchange', () => {
+                navigateTo(window.location.hash);
+            });
+
+            // Initial load
+            if (window.location.hash) {
+                navigateTo(window.location.hash);
+            }
+
+            // --- 2. Mobile Menu Logic ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-link');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                const icon = mobileMenuBtn.querySelector('i');
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('translate-x-full');
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                } else {
+                    mobileMenu.classList.add('translate-x-full');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(isMenuOpen) toggleMenu();
+                });
+            });
+
+            // --- 3. Navbar Scroll Effect ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('bg-brand-bg/80', 'backdrop-blur-lg', 'border-white/10');
+                    navbar.classList.remove('border-transparent', 'py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('bg-brand-bg/80', 'backdrop-blur-lg', 'border-white/10');
+                    navbar.classList.add('border-transparent', 'py-4');
+                    navbar.classList.remove('py-2');
+                }
+            });
+
+            // --- 4. Scroll Reveal Animation ---
+            function initScrollReveal() {
+                const revealElements = document.querySelectorAll('.page-view.active .reveal');
+                const revealOptions = {
+                    threshold: 0.1,
+                    rootMargin: "0px 0px -50px 0px"
+                };
+
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, revealOptions);
+
+                revealElements.forEach(el => {
+                    el.classList.remove('active'); // Reset for SPA navigation
+                    observer.observe(el);
+                });
+            }
+            initScrollReveal();
+
+            // --- 6. Resources Hub & Analytics Logic ---
+            
+            // Analytics DB (Local Storage)
+            if (!localStorage.getItem('pyos_analytics')) {
+                localStorage.setItem('pyos_analytics', JSON.stringify({
+                    totalDownloads: 0,
+                    registeredUsers: 0,
+                    userTypes: {},
+                    resourcePopularity: {},
+                    waitlistSignups: 0
+                }));
+            }
+
+            const resourcesData = [
+                {
+                    id: 'res-roadmap',
+                    title: 'Robotics Engineer Roadmap',
+                    desc: 'A complete step-by-step visual guide to mastering the skills required to become a robotics engineer in 2026. From Python basics to ROS2 and kinematics.',
+                    img: 'robotics enginner.png',
+                    time: '15 min read',
+                    category: 'Roadmap',
+                    author: 'Worksphere Education Team',
+                    topics: ['Mathematics Fundamentals', 'Kinematics & Dynamics', 'ROS2 Architecture', 'Computer Vision Pipelines'],
+                    fileUrl: 'https://docs.google.com/document/d/1qA4ogR0_cZRp5tzzUmTqAiGrbxfTu7AO2z49NvIiZ04/edit?usp=drive_link'
+                },
+                {
+                    id: 'res-components',
+                    title: 'Essential Robotics Components Guide',
+                    desc: 'A comprehensive handbook breaking down actuators, sensors, microcontrollers, and computing boards. Learn how to spec hardware for your next build.',
+                    img: 'componenets.png',
+                    time: '20 min read',
+                    category: 'Guide',
+                    author: 'Worksphere Hardware Team',
+                    topics: ['LIDAR vs Depth Cameras', 'Brushless vs Stepper Motors', 'Choosing a compute unit (Pi vs Jetson)'],
+                    fileUrl: 'https://docs.google.com/document/d/1CcsA7GetjvTp80-GLvmy3uZ1NO7JYiUkoE2TIGnvKns/edit?usp=drive_link'
+                },
+                {
+                    id: 'res-projects',
+                    title: '50 Robotics Projects You Can Actually Build',
+                    desc: 'A curated list of 50 open-source robotics projects ranging from beginner (Arduino bots) to advanced (autonomous drones and robotic arms) with source links.',
+                    img: '50.png',
+                    time: '30 min read',
+                    category: 'Projects',
+                    author: 'PyOs Community',
+                    topics: ['Autonomous Navigation', 'Object Sorting Arms', 'Self-Balancing Robots', 'Drone Flight Controllers'],
+                    fileUrl: 'https://docs.google.com/document/d/1LTcuLvMDRDUQ0H_gfF7_pVEzM0ArmG_cLlAHbMoKxUc/edit?usp=sharing'
+                }
+            ];
+
+            // Render Grid
+            const grid = document.getElementById('resources-grid');
+            if(grid) {
+                grid.innerHTML = resourcesData.map(res => `
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full border-white/10 hover:border-brand-primary/50 transition-all duration-300">
+                        <div class="relative h-48 overflow-hidden cursor-pointer" onclick="openResourceDetails('${res.id}')">
+                            <img src="${res.img}" alt="${res.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-[10px] uppercase tracking-wider font-bold text-white">
+                                ${res.category}
+                            </div>
+                            <div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded border border-white/10 text-xs text-gray-300 font-mono flex items-center gap-1">
+                                <i class="fa-regular fa-clock"></i> ${res.time}
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="text-xl font-bold text-white mb-2 cursor-pointer hover:text-brand-primary transition-colors" onclick="openResourceDetails('${res.id}')">${res.title}</h3>
+                            <p class="text-sm text-gray-400 mb-6 flex-1">${res.desc}</p>
+                            <button onclick="handleDownloadClick('${res.id}')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold hover:bg-brand-primary hover:border-brand-primary transition-all flex items-center justify-center gap-2">
+                                Download Resource <i class="fa-solid fa-download text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Expose logic to global window for inline onclicks
+            window.openResourceDetails = function(id) {
+                const res = resourcesData.find(r => r.id === id);
+                if(!res) return;
+                
+                const content = document.getElementById('resource-detail-content');
+                content.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-1/2 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                            <img src="${res.img}" alt="${res.title}" class="w-full h-auto">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-primary/10 rounded-full border border-brand-primary/20 text-brand-primary text-xs font-bold uppercase tracking-widest mb-4">${res.category}</div>
+                            <h1 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">${res.title}</h1>
+                            <div class="flex items-center gap-4 text-sm text-gray-400 mb-6 font-mono">
+                                <span><i class="fa-solid fa-pen-nib mr-1"></i> ${res.author}</span>
+                                <span><i class="fa-regular fa-clock mr-1"></i> ${res.time}</span>
+                            </div>
+                            <p class="text-gray-300 leading-relaxed mb-8">${res.desc}</p>
+                            
+                            <h4 class="text-white font-bold mb-3">Key Topics Covered:</h4>
+                            <ul class="space-y-2 mb-8">
+                                ${res.topics.map(t => `<li class="flex items-center gap-2 text-sm text-gray-400"><i class="fa-solid fa-check text-brand-success text-xs"></i> ${t}</li>`).join('')}
+                            </ul>
+                            
+                            <button onclick="handleDownloadClick('${res.id}')" class="px-8 py-4 rounded-xl btn-primary text-white font-bold text-lg flex items-center justify-center gap-2 w-full md:w-auto shadow-lg shadow-black/20">
+                                Download Now <i class="fa-solid fa-cloud-arrow-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                window.location.hash = '#resource-details';
+            };
+
+            window.handleDownloadClick = async function(id) {
+                // If they've already signed up locally, let them download immediately
+                const userStr = localStorage.getItem('pyos_user');
+                if (userStr) {
+                    await triggerDownload(id);
+                    return;
+                }
+
+                // Fallback to check if they are somehow already logged into Supabase auth
+                if (sb) {
+                    const user = await getSupabaseUser();
+                    if (user) {
+                        await triggerDownload(id, user);
+                        return;
+                    }
+                }
+
+                // If neither, show the signup modal
+                document.getElementById('pending-download-id').value = id;
+                const modal = document.getElementById('download-modal');
+                const content = document.getElementById('download-modal-content');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            };
+
+            window.closeDownloadModal = function() {
+                const modal = document.getElementById('download-modal');
+                const content = document.getElementById('download-modal-content');
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            };
+
+            window.handleResourceSignup = async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('res-name').value;
+                const email = document.getElementById('res-email').value;
+                const phone = document.getElementById('res-phone').value;
+                const type = document.getElementById('res-type').value;
+                const pendingId = document.getElementById('pending-download-id').value;
+                
+                const btn = e.target.querySelector('button[type="submit"]');
+                const origHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Unlocking...';
+
+                // 1. Save to local storage so they don't get asked again
+                localStorage.setItem('pyos_user', JSON.stringify({ name, email, phone, type }));
+
+                // 2. Insert directly into Supabase waitlist_signups if connected
+                if (sb) {
+                    try {
+                        await sb.from('waitlist_signups').insert({
+                            full_name: name,
+                            email: email,
+                            user_type: type,
+                            source: 'resource_download'
+                        });
+                    } catch (err) {
+                        console.error('Supabase insert failed', err);
+                    }
+                }
+
+                // 3. Update local analytics
+                let analytics = JSON.parse(localStorage.getItem('pyos_analytics') || '{}');
+                analytics.registeredUsers = (analytics.registeredUsers || 0) + 1;
+                analytics.userTypes = analytics.userTypes || {};
+                analytics.userTypes[type] = (analytics.userTypes[type] || 0) + 1;
+                localStorage.setItem('pyos_analytics', JSON.stringify(analytics));
+
+                btn.innerHTML = origHtml;
+                closeDownloadModal();
+                updateDashboard();
+                
+                // 4. Trigger download immediately!
+                if(pendingId) {
+                    triggerDownload(pendingId);
+                }
+            };
+
+            window.triggerDownload = function(id, passedUser) {
+                const res = resourcesData.find(r => r.id === id);
+                if(!res) return;
+                
+                showToast(`Starting download: ${res.title}`);
+                
+                // Track Download History for User locally
+                let downloads = JSON.parse(localStorage.getItem('pyos_downloads') || '[]');
+                if(!downloads.includes(id)) {
+                    downloads.push(id);
+                    localStorage.setItem('pyos_downloads', JSON.stringify(downloads));
+                }
+
+                // Fire download immediately (synchronously) to avoid browser pop-up blockers
+                if (res.fileUrl && res.fileUrl !== '#') {
+                    window.open(res.fileUrl, '_blank');
+                } else {
+                    const element = document.createElement('a');
+                    const fileBlob = new Blob(['Simulated Resource Content for ' + res.title + '\n\nWelcome to PyOs!'], {type: 'text/plain'});
+                    element.setAttribute('href', URL.createObjectURL(fileBlob));
+                    element.setAttribute('download', `${res.title.replace(/\\s+/g, '_')}.txt`);
+                    element.style.display = 'none';
+                    document.body.appendChild(element);
+                    element.click();
+                    document.body.removeChild(element);
+                }
+
+                // Run database and analytics updates asynchronously in the background
+                (async () => {
+                    const user = passedUser || (sb ? await getSupabaseUser() : null);
+                    if (sb && user) {
+                        await logDownload(user, res);
+                    } else {
+                        let analytics = JSON.parse(localStorage.getItem('pyos_analytics') || '{}');
+                        analytics.totalDownloads = (analytics.totalDownloads || 0) + 1;
+                        analytics.resourcePopularity = analytics.resourcePopularity || {};
+                        analytics.resourcePopularity[id] = (analytics.resourcePopularity[id] || 0) + 1;
+                        localStorage.setItem('pyos_analytics', JSON.stringify(analytics));
+                    }
+                    updateDashboard();
+                })();
+            };
+
+            window.updateDashboard = async function() {
+                const dash = document.getElementById('auth-dashboard');
+                if (!dash) return;
+
+                if (sb) {
+                    const user = await getSupabaseUser();
+                    if (!user) {
+                        dash.classList.add('hidden');
+                        return;
+                    }
+
+                    dash.classList.remove('hidden');
+                    let firstName = 'Innovator';
+
+                    const { data: profile } = await sb
+                        .from('profiles')
+                        .select('full_name')
+                        .eq('id', user.id)
+                        .maybeSingle();
+
+                    if (profile?.full_name) firstName = profile.full_name.split(' ')[0];
+                    else if (user.email) firstName = user.email.split('@')[0];
+
+                    const { count: downloadCount } = await sb
+                        .from('resource_downloads')
+                        .select('id', { count: 'exact', head: true })
+                        .eq('user_id', user.id);
+
+                    const downloads = Number.isFinite(downloadCount) ? downloadCount : 0;
+                    document.getElementById('dash-user-name').textContent = firstName;
+                    document.getElementById('dash-stat-downloads').textContent = downloads;
+                    document.getElementById('dash-stat-available').textContent = Math.max(0, resourcesData.length - downloads);
+                    return;
+                }
+
+                const userStr = localStorage.getItem('pyos_user');
+                
+                if (userStr && dash) {
+                    const user = JSON.parse(userStr);
+                    const downloads = JSON.parse(localStorage.getItem('pyos_downloads') || '[]');
+                    
+                    dash.classList.remove('hidden');
+                    document.getElementById('dash-user-name').textContent = user.name.split(' ')[0];
+                    document.getElementById('dash-stat-downloads').textContent = downloads.length;
+                    document.getElementById('dash-stat-available').textContent = resourcesData.length - downloads.length;
+                }
+            };
+
+            // Init dashboard state on load
+            updateDashboard();
+
+            window.handleSignOut = async function() {
+                if (!sb) return;
+                await sb.auth.signOut();
+                await updateDashboard();
+                showToast('Signed out');
+            };
+
+            if (sb) {
+                sb.auth.onAuthStateChange(async (_event, session) => {
+                    const user = session?.user || null;
+                    if (user) {
+                        await syncPendingProfile(user);
+                        const pendingId = localStorage.getItem('pyos_pending_download_id');
+                        if (pendingId) {
+                            localStorage.removeItem('pyos_pending_download_id');
+                            await triggerDownload(pendingId, user);
+                        }
+                    }
+                    await updateDashboard();
+                });
+            }
+
+        });
+
+        // --- 5. Form Handling & Custom Toast ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast`;
+            
+            let icon = type === 'success' ? '<i class="fa-solid fa-circle-check text-brand-success text-xl"></i>' : '<i class="fa-solid fa-circle-xmark text-red-500 text-xl"></i>';
+            let borderColor = type === 'success' ? '#00FFB2' : '#EF4444';
+            
+            toast.style.borderColor = borderColor;
+            toast.innerHTML = `${icon} <span class="font-medium text-sm">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300); // Wait for transition
+            }, 3500);
+        }
+
+        async function handleWaitlist(event, formId) {
+            event.preventDefault();
+            const form = document.getElementById(formId);
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            const name = form.querySelector('input[type="text"]')?.value || '';
+            const email = form.querySelector('input[type="email"]')?.value || '';
+            const userType = form.querySelector('select')?.value || '';
+            
+            // Loading state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+
+            // Track analytics
+            let analytics = JSON.parse(localStorage.getItem('pyos_analytics') || '{}');
+            analytics.waitlistSignups = (analytics.waitlistSignups || 0) + 1;
+            localStorage.setItem('pyos_analytics', JSON.stringify(analytics));
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+                form.reset();
+                showToast("Welcome to the founding testers list! Keep an eye on your email.");
+                
+                // If on waitlist page, maybe navigate back home after success
+                if(window.location.hash === '#waitlist') {
+                   setTimeout(() => { window.location.hash = '#home'; }, 2000);
+                }
+            }, 1500);
+
+            if (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY) {
+                const sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+                await sb.from('waitlist_signups').insert({
+                    full_name: name,
+                    email,
+                    user_type: userType,
+                    source: formId
+                });
+            }
+        }
+    </script>
+</body>
+</html>
